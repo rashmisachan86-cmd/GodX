@@ -1,6 +1,6 @@
-import { createConnection } from './connection';
-import { Client } from 'pg';
+import pool from './connection';
+import { Pool } from 'pg';
 
-const dbClient: Client = createConnection();
+const dbClient: Pool = pool;
 
 export default dbClient;

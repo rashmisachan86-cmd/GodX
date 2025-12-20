@@ -32,7 +32,7 @@ app.post('/admin/delete-user', requireAdmin, async (req, res) => {
   try {
     await client.query('BEGIN');
     // admin_vault.wipe_recipient_messages is idempotent
-    await client.query('SELECT admin_vault.wipe_recipient_messages($1::uuid)', [userId]);
+    await client.query('SELECT admin_vault.wipe_recipient_messages($1)', [String(userId)]);
     await client.query(
       `INSERT INTO admin_audit (admin_id, action, target, created_at)
        VALUES ($1, $2, $3, now())`,

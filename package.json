@@ -4,26 +4,30 @@
     "description": "A PostgreSQL schema with field-level encryption and admin vault separation.",
     "main": "src/db/index.ts",
     "scripts": {
+        "build": "tsc",
         "migrate": "npx ts-node src/db/migrate.ts up",
         "rollback": "sh scripts/rollback.sh",
-        "start": "ts-node src/db/index.ts",
+        "start": "node dist/api/app.js",
         "migrate:node": "ts-node src/db/migrate.ts up",
         "migrate:status": "ts-node src/db/migrate.ts status",
         "migrate:down": "ts-node src/db/migrate.ts down",
         "migrate:win": "powershell -ExecutionPolicy Bypass -File scripts/migrate.ps1",
-        "worker": "ts-node src/workers/deletion-worker.ts",
+        "worker": "node dist/workers/deletion-worker.js",
         "dev:admin": "ts-node src/api/admin.ts",
         "checkpoint": "powershell -File scripts/checkpoint.ps1"
     },
     "dependencies": {
-        "pg": "^8.7.1",
+        "@types/bcrypt": "^6.0.0",
+        "bcrypt": "^6.0.0",
+        "dotenv": "^17.2.3",
         "knex": "^0.95.0",
-        "typescript": "^4.5.4",
-        "ts-node": "^10.4.0"
+        "pg": "^8.7.1",
+        "ts-node": "^10.4.0",
+        "typescript": "^4.5.4"
     },
     "devDependencies": {
-        "@types/pg": "^8.6.4",
-        "@types/node": "^16.11.7"
+        "@types/node": "^16.11.7",
+        "@types/pg": "^8.6.4"
     },
     "repository": {
         "type": "git",

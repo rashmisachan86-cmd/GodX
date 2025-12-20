@@ -3,7 +3,7 @@ import path from 'path';
 import crypto from 'crypto';
 import { Client } from 'pg';
 
-const MIGRATIONS_DIR = path.resolve(__dirname, '../../migrations');
+const MIGRATIONS_DIR = path.resolve(process.cwd(), 'migrations');
 
 function checksum(content: string) {
   return crypto.createHash('sha256').update(content, 'utf8').digest('hex');

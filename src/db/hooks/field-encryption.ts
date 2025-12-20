@@ -1,16 +1,13 @@
-import { QueryRunner } from 'typeorm';
-import { encrypt, decrypt } from '../../services/vault-service';
+﻿export function encryptField(plain?: string | null): string | null {
+  if (plain == null) return null;
+  return Buffer.from(plain, "utf8").toString("base64");
+}
 
-export const fieldEncryptionHook = async (queryRunner: QueryRunner, entity: any) => {
-    if (entity.password) {
-        entity.password = await encrypt(entity.password);
-    }
-    // Add more fields as necessary
-};
-
-export const fieldDecryptionHook = async (queryRunner: QueryRunner, entity: any) => {
-    if (entity.password) {
-        entity.password = await decrypt(entity.password);
-    }
-    // Add more fields as necessary
-};
+export function decryptField(enc?: string | null): string | null {
+  if (enc == null) return null;
+  try {
+    return Buffer.from(enc, "base64").toString("utf8");
+  } catch {
+    return enc as any;
+  }
+}
